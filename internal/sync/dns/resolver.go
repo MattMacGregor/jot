@@ -25,7 +25,8 @@ func NewResolver(domain, prefix string) *Resolver {
 			PreferGo: true,
 			Dial: func(ctx context.Context, network, address string) (net.Conn, error) {
 				d := net.Dialer{}
-				return d.DialContext(ctx, "udp", "1.1.1.1:53")
+				// Use TCP to handle large TXT records that exceed UDP limits.
+				return d.DialContext(ctx, "tcp", "1.1.1.1:53")
 			},
 		},
 	}
